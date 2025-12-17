@@ -61,13 +61,14 @@ class PenggunaanForm
                                 ]),
                     
                             ]),
-                            Section::make('Daftar Barang Digunakan')
+                            Section::make('Daftar BMN')
                         ->schema([
                             Repeater::make('items')
                             ->relationship('items')
                             ->schema([
+
                                 Select::make('bmn_id')
-                                ->label('Nama Barang')
+                                ->label('Nama BMN')
                                 ->options(DataBMN::all()->pluck('nama_barang', 'id'))
                                 ->searchable()
                                 ->rule(function($record){
@@ -82,6 +83,11 @@ class PenggunaanForm
                                         }
                                     };
                                 }),
+                                // TextInput::make('kode_barang')
+                                //     ->label('Kode Barang')
+                                //     ->disabled()
+                                //     ->dehydrated(false)
+                                //     ->default(fn (callable $get) => DataBMN::find($get('bmn_id'))->kode_barang ?? '-'),
                                 
                             ])
                             ->required()

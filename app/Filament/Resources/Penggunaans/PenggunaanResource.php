@@ -24,6 +24,8 @@ class PenggunaanResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Data Penggunaan';
 
+    protected static ?string $navigationLabel = 'Penggunaan Barang';
+
     public static function form(Schema $schema): Schema
     {
         return PenggunaanForm::configure($schema);
